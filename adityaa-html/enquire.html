@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Contact Us</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background: #f3f6fa;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+    }
+    /* Loader wrapper */
+#loader {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100vh;
+  background: radial-gradient(circle at 30% 30%, #2E6FC0, #1E4F91 60%, #12386B 100%);
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  z-index: 9999;
+  transition: opacity 10s ease;
+}
+
+/* Spinning circle */
+.loader-circle {
+  width: 90px;
+  height: 90px;
+  border: 3px solid silver;
+  border-top: 3px solid #e53935; 
+  border-radius: 50%;
+  animation: spin 1.2s linear infinite;
+  margin-bottom: 30px;
+}
+
+/* Text below the circle */
+.loader-text {
+  text-align: center;
+  color: silver;
+}
+
+.loader-text h1 {
+  font-size: 2.8rem;
+  letter-spacing: 6px;
+  font-weight: 700;
+  color: silver;
+}
+
+.loader-text .highlight {
+  color: #e53935; 
+}
+
+.loader-text p {
+  color: white;
+  font-size: 1.1rem;
+  font-weight: 500;
+  margin-top: 10px;
+}
+
+/* Animation */
+@keyframes spin {
+  0% { transform: rotate(0deg); }
+  100% { transform: rotate(360deg); }
+}
+
+/* Optional: subtle logo pulse if you want to include your image */
+.loader-logo {
+  width: 100px;
+  height: auto;
+  margin-bottom: 20px;
+  animation: pulse 5s ease-in-out infinite;
+}
+
+@keyframes pulse {
+  0%, 100% { transform: scale(1); opacity: 1; }
+  50% { transform: scale(1.1); opacity: 0.8; }
+}
+
+
+
+    .contact-container {
+      background: white;
+      padding: 30px;
+      border-radius: 10px;
+      box-shadow: 0 0 10px rgba(0,0,0,0.1);
+      width: 400px;
+    }
+
+    h2 {
+      text-align: center;
+      color: #333;
+    }
+
+    form {
+      display: flex;
+      flex-direction: column;
+      gap: 15px;
+    }
+
+    input, textarea, button {
+      padding: 10px;
+      border: 1px solid #ccc;
+      border-radius: 5px;
+      font-size: 16px;
+    }
+
+    button {
+      background-color: #007BFF;
+      color: white;
+      border: none;
+      cursor: pointer;
+      transition: 0.3s;
+    }
+
+    button:hover {
+      background-color: #0056b3;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="contact-container">
+    <h2>Contact Us</h2>
+    <form id="contact-form" action="https://formspree.io/f/xeopbdoo" method="POST">
+      <input type="text" name="name" placeholder="Your Name" required>
+      <input type="email" name="email" placeholder="Your Email" required>
+      <input type="tel" name="phone" placeholder="Phone Number (optional)">
+      <textarea name="message" rows="4" placeholder="Your Query" required></textarea>
+      <button type="submit">Send</button>
+    </form>
+  </div>
+<script>
+
+   // Fade out loader on page load
+  window.addEventListener("load", function () {
+    const loader = document.getElementById("loader");
+    loader.style.opacity = "0";
+    setTimeout(() => loader.style.display = "none", 800);
+    document.getElementById("content").style.display = "block";
+  });
+</script>
+</body>
+</html>
